@@ -30,6 +30,10 @@ dialog::backdrop{background:rgba(5,12,25,.6)}
 .msg{padding:10px 12px;border-radius:8px;margin:10px 0;font-weight:600}.msg.e{background:#fde8e6;color:var(--er)}.msg.k{background:#dff3f1;color:var(--ok)}
 .mu{color:var(--mu);font-size:.88rem}[hidden]{display:none!important}
 .req{border-top:1px solid var(--ln);padding:12px 0}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stc{background:var(--s);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:.85rem;color:var(--mu)}.stc b{display:block;font-size:1.4rem;color:var(--ink)}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:99px}
+.p-Minor{background:#dff3f1;color:#0a7a78}.p-Major{background:#0b1f3a;color:#fff}
 </style>
 </head>
 <body>
@@ -48,8 +52,9 @@ dialog::backdrop{background:rgba(5,12,25,.6)}
  <div class="tabs"><button id="tP" class="on">Projects</button><button id="tR" class="s">Requests</button></div>
 
  <div id="pP">
+  <div class="st" id="st"></div>
   <div class="bar">
-   <input id="fs" placeholder="Search title or tech stack" style="max-width:320px">
+   <div class="row"><input id="fs" placeholder="Search title or tech stack" style="max-width:280px"><select id="ft" style="max-width:150px"><option value="">All types</option><option>Minor</option><option>Major</option></select></div>
    <div class="row"><span class="mu" id="cnt"></span><button class="s sm" id="tpl">CSV template</button><button class="s sm" id="imp">Import CSV</button><input type="file" id="file" accept=".csv" hidden><button class="a" id="add">Add project</button></div>
   </div>
   <div id="pmsg"></div>
@@ -69,6 +74,9 @@ dialog::backdrop{background:rgba(5,12,25,.6)}
   <div><label for="price">Starting price (₹)</label><input id="price" type="number" min="0" step="1"></div>
   <div><label for="timeline">Timeline</label><input id="timeline" placeholder="e.g. 3 weeks"></div>
   <div><label for="stack">Tech stack (comma separated)</label><input id="stack" placeholder="React, Node.js, MySQL"></div>
+  <div><label for="complexity">Complexity</label><select id="complexity"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+  <div><label for="code_lines">Approx. lines of code</label><input id="code_lines" type="number" min="0" step="100"></div>
+  <div><label for="modules">Number of modules</label><input id="modules" type="number" min="0" step="1"></div>
   <div class="f"><label for="description">Short description</label><textarea id="description"></textarea></div>
   <div><label for="features">Features (one per line)</label><textarea id="features"></textarea></div>
   <div><label for="deliverables">Deliverables (one per line)</label><textarea id="deliverables"></textarea></div>
@@ -104,12 +112,15 @@ $("#tP").onclick=function(){tab(true)};$("#tR").onclick=function(){tab(false);lo
 /* projects */
 function loadAll(){sb.from("projects").select("*").order("id",{ascending:false}).then(function(r){if(r.error){say($("#pmsg"),r.error.message);return}rows=r.data;draw()})}
 function draw(){
- var q=$("#fs").value.trim().toLowerCase();
- var l=rows.filter(function(p){return !q||(p.title+" "+p.stack.join(" ")).toLowerCase().indexOf(q)>=0});
+ var q=$("#fs").value.trim().toLowerCase(),t=$("#ft").value;
+ var mi=rows.filter(function(p){return p.type==="Minor"}),ma=rows.filter(function(p){return p.type==="Major"});
+ var avg=function(a){return a.length?"₹"+Math.round(a.reduce(function(s,p){return s+p.price},0)/a.length).toLocaleString("en-IN"):"—"};
+ $("#st").innerHTML=[["Total projects",rows.length],["Minor projects",mi.length],["Major projects",ma.length],["Live on site",rows.filter(function(p){return p.active}).length],["Hidden",rows.filter(function(p){return !p.active}).length],["Avg price Minor",avg(mi)],["Avg price Major",avg(ma)]].map(function(x){return '<div class="stc">'+x[0]+'<b>'+x[1]+'</b></div>'}).join("");
+ var l=rows.filter(function(p){return (!t||p.type===t)&&(!q||(p.title+" "+p.stack.join(" ")).toLowerCase().indexOf(q)>=0)});
  $("#cnt").textContent=l.length+" of "+rows.length+" projects";
- $("#tb").innerHTML=l.map(function(p){return '<tr><td><b>'+esc(p.title)+'</b><div class="mu">'+esc(p.domain)+" · "+esc(p.stack.join(", "))+'</div></td><td>'+esc(p.degree)+'</td><td>'+p.type+'</td><td><input type="number" min="0" value="'+p.price+'" data-price="'+p.id+'" aria-label="Price"></td><td><input type="checkbox" style="width:auto;min-height:0" data-act="'+p.id+'"'+(p.active?" checked":"")+' aria-label="Show on site"></td><td class="row"><button class="s sm" data-edit="'+p.id+'">Edit</button><button class="d sm" data-del="'+p.id+'">Delete</button></td></tr>'}).join("")||'<tr><td colspan="6" class="mu">No projects found.</td></tr>';
+ $("#tb").innerHTML=l.map(function(p){return '<tr><td><b>'+esc(p.title)+'</b><div class="mu">'+esc(p.domain)+" · "+esc(p.stack.join(", "))+'</div><div class="mu">'+esc(p.complexity)+(p.code_lines?" · ~"+p.code_lines.toLocaleString("en-IN")+" lines":"")+(p.modules?" · "+p.modules+" modules":"")+'</div></td><td>'+esc(p.degree)+'</td><td><span class="pill p-'+p.type+'">'+p.type+'</span></td><td><input type="number" min="0" value="'+p.price+'" data-price="'+p.id+'" aria-label="Price"></td><td><input type="checkbox" style="width:auto;min-height:0" data-act="'+p.id+'"'+(p.active?" checked":"")+' aria-label="Show on site"></td><td class="row"><button class="s sm" data-edit="'+p.id+'">Edit</button><button class="d sm" data-del="'+p.id+'">Delete</button></td></tr>'}).join("")||'<tr><td colspan="6" class="mu">No projects found.</td></tr>';
 }
-$("#fs").oninput=draw;
+$("#fs").oninput=draw;$("#ft").onchange=draw;
 $("#tb").addEventListener("change",function(e){
  var t=e.target,id=t.dataset.price||t.dataset.act;if(!id)return;
  var u=t.dataset.price?{price:Math.max(0,parseInt(t.value,10)||0)}:{active:t.checked};
@@ -120,25 +131,26 @@ $("#tb").addEventListener("click",function(e){
  if(b.dataset.del){var p=rows.find(function(x){return x.id==b.dataset.del});if(confirm('Delete "'+p.title+'" permanently?'))sb.from("projects").delete().eq("id",p.id).then(function(r){if(r.error)say($("#pmsg"),r.error.message);else{say($("#pmsg"),"Deleted.",1);loadAll()}})}});
 
 function openForm(id){
- editId=id||null;var p=rows.find(function(x){return x.id===id})||{title:"",degree:"B.Tech",type:"Minor",domain:DOMS[0],price:"",timeline:"",stack:[],description:"",features:[],deliverables:[],active:true};
+ editId=id||null;var p=rows.find(function(x){return x.id===id})||{title:"",degree:"B.Tech",type:"Minor",domain:DOMS[0],price:"",timeline:"",stack:[],description:"",features:[],deliverables:[],active:true,complexity:"Beginner",code_lines:"",modules:""};
  $("#dt").textContent=id?"Edit project":"Add project";
- ["title","degree","type","domain","price","timeline","description"].forEach(function(k){$("#"+k).value=p[k]});
+ ["title","degree","type","domain","price","timeline","description","complexity","code_lines","modules"].forEach(function(k){$("#"+k).value=p[k]});
  $("#stack").value=p.stack.join(", ");$("#features").value=p.features.join("\n");$("#deliverables").value=p.deliverables.join("\n");$("#active").checked=p.active;
  say($("#fmsg"),"");$("#dlg").showModal();
 }
 $("#add").onclick=function(){openForm(0)};$("#cancel").onclick=function(){$("#dlg").close()};
+$("#type").onchange=function(){var M=this.value==="Major";if(!$("#code_lines").value)$("#code_lines").value=M?6000:2000;if(!$("#modules").value)$("#modules").value=M?8:4;$("#complexity").value=M?"Advanced":"Beginner"};
 $("#save").onclick=function(){
- var d={title:$("#title").value.trim(),degree:$("#degree").value,type:$("#type").value,domain:$("#domain").value,price:parseInt($("#price").value,10),timeline:$("#timeline").value.trim()||"2 weeks",stack:csvList($("#stack").value),description:$("#description").value.trim(),features:lines($("#features").value),deliverables:lines($("#deliverables").value),active:$("#active").checked};
+ var d={title:$("#title").value.trim(),degree:$("#degree").value,type:$("#type").value,domain:$("#domain").value,price:parseInt($("#price").value,10),timeline:$("#timeline").value.trim()||"2 weeks",stack:csvList($("#stack").value),description:$("#description").value.trim(),features:lines($("#features").value),deliverables:lines($("#deliverables").value),active:$("#active").checked,complexity:$("#complexity").value,code_lines:parseInt($("#code_lines").value,10)||0,modules:parseInt($("#modules").value,10)||0};
  if(!d.title){say($("#fmsg"),"Enter a title.");return}
  if(isNaN(d.price)||d.price<0){say($("#fmsg"),"Enter a valid price in ₹.");return}
  var q=editId?sb.from("projects").update(d).eq("id",editId):sb.from("projects").insert(d);
  q.then(function(r){if(r.error)say($("#fmsg"),r.error.message);else{$("#dlg").close();say($("#pmsg"),"Project saved.",1);loadAll()}})};
 
 /* CSV import */
-var HEAD=["title","degree","type","domain","stack","timeline","price","description","features","deliverables"];
+var HEAD=["title","degree","type","domain","stack","timeline","price","description","features","deliverables","complexity","code_lines","modules"];
 function parseCSV(t){var R=[],r=[],c="",q=false;for(var i=0;i<t.length;i++){var h=t[i];if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==","){r.push(c);c=""}else if(h=="\n"||h=="\r"){if(h=="\r"&&t[i+1]=="\n")i++;r.push(c);c="";if(r.length>1||r[0]!=="")R.push(r);r=[]}else c+=h}if(c!==""||r.length){r.push(c);R.push(r)}return R}
 $("#tpl").onclick=function(){
- var s=HEAD.join(",")+'\n"Sample Project","B.Tech","Major","Web / Full-Stack","React|Node.js|MySQL","6 weeks",14999,"One-line description","Feature one|Feature two","Source code|Report|PPT|Viva prep"\n';
+ var s=HEAD.join(",")+'\n"Sample Project","B.Tech","Major","Web / Full-Stack","React|Node.js|MySQL","6 weeks",14999,"One-line description","Feature one|Feature two","Source code|Report|PPT|Viva prep",Advanced,6000,8\n';
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/csv"}));a.download="projects-template.csv";a.click()};
 $("#imp").onclick=function(){$("#file").click()};
 $("#file").onchange=function(){
@@ -148,7 +160,7 @@ $("#file").onchange=function(){
   R.forEach(function(r,i){var o={};h.forEach(function(k,j){o[k]=(r[j]||"").trim()});
    var pr=parseInt(o.price,10),sp=function(x){return (x||"").split("|").map(function(y){return y.trim()}).filter(Boolean)};
    if(!o.title||DEGS.indexOf(o.degree)<0||TYPES.indexOf(o.type)<0||DOMS.indexOf(o.domain)<0||isNaN(pr)){bad.push(i+2);return}
-   out.push({title:o.title,degree:o.degree,type:o.type,domain:o.domain,stack:sp(o.stack),timeline:o.timeline||"2 weeks",price:pr,description:o.description||"",features:sp(o.features),deliverables:sp(o.deliverables),active:true})});
+   out.push({title:o.title,degree:o.degree,type:o.type,domain:o.domain,stack:sp(o.stack),timeline:o.timeline||"2 weeks",price:pr,description:o.description||"",features:sp(o.features),deliverables:sp(o.deliverables),active:true,complexity:["Beginner","Intermediate","Advanced"].indexOf(o.complexity)>=0?o.complexity:(o.type==="Major"?"Advanced":"Beginner"),code_lines:parseInt(o.code_lines,10)||0,modules:parseInt(o.modules,10)||0})});
   if(!out.length){say($("#pmsg"),"No valid rows found. Check degree, type, domain and price match the template exactly."+(bad.length?" Problem rows: "+bad.slice(0,10).join(", "):""));return}
   sb.from("projects").insert(out).then(function(r){
    if(r.error)say($("#pmsg"),r.error.message);
