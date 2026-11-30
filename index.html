@@ -1,347 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-IN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ProjectForge – Guided Minor & Major Projects for B.Tech, MCA & Degree Students</title>
-<meta name="description" content="Guided minor and major projects, custom builds, synopsis and documentation, and viva walkthroughs for B.Tech, MCA, BCA and B.Sc. students.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f5f7fa;--surface:#fff;--ink:#0b1f3a;--muted:#4a5b72;--line:#d5dde8;--brand:#0b1f3a;--brand-ink:#fff;--teal:#0a7a78;--tealbg:#dff3f1;--amber:#f2a900;--amberink:#2a1d00;--wa:#128c4a;--err:#b42318;--sh:0 1px 2px rgba(11,31,58,.08),0 6px 20px rgba(11,31,58,.06);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1424;--surface:#12213a;--ink:#eaf0f8;--muted:#a3b3c9;--line:#27385a;--brand:#eaf0f8;--brand-ink:#0b1f3a;--teal:#4fd1c5;--tealbg:#123a3c;--wa:#25d366;--err:#ff8a80;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0a1424;--surface:#12213a;--ink:#eaf0f8;--muted:#a3b3c9;--line:#27385a;--brand:#eaf0f8;--brand-ink:#0b1f3a;--teal:#4fd1c5;--tealbg:#123a3c;--wa:#25d366;--err:#ff8a80;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(2.1rem,6.5vw,3.6rem);font-weight:800}
-h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800}
-h3{font-size:1.1rem;font-weight:700}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:64px 0}
-.lead{color:var(--muted);max-width:60ch;margin-top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:2px solid transparent;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
-.btn-p{background:var(--amber);color:var(--amberink)}
-.btn-s{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn-wa{background:var(--wa);color:#fff}
-.btn-d{background:var(--brand);color:var(--brand-ink)}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:21}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
-.logo{font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.03em}
-.logo b{color:var(--teal)}
-.nav ul{display:none;list-style:none;margin:0;padding:0;gap:22px}
-.nav ul a{text-decoration:none;font-weight:500;color:var(--muted)}
-.nav ul a:hover{color:var(--ink)}
-.nav{gap:8px}.logo{font-size:1.1rem}.nav .btn{padding:0 10px}@media(min-width:560px){.logo{font-size:1.25rem}.nav .btn{padding:0 14px}}
-.nav .btn{min-height:40px;padding:0 10px;font-size:.85rem}
-@media(min-width:820px){.nav ul{display:flex}}
-/* hero */
-.hero{padding:48px 0 56px;background:linear-gradient(180deg,var(--surface),var(--bg))}
-.hero-grid{display:grid;gap:36px}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.2fr .8fr;align-items:center}}
-.hero p.sub{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:18px 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
-.chips li{background:var(--tealbg);color:var(--teal);font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:99px}
-.ledger{background:var(--brand);color:var(--brand-ink);border-radius:16px;padding:22px;box-shadow:var(--sh)}
-.ledger h2{font-size:1.05rem;margin-bottom:14px}
-.ledger ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.ledger li{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(128,140,160,.4);font-size:.95rem}
-.ledger li:first-child{border-top:0}
-.ledger .tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:.75rem;font-weight:800}
-.ledger .done .tick{background:var(--amber);border-color:var(--amber);color:var(--amberink)}
-.ledger small{display:block;opacity:.75}
-/* steps */
-.steps{display:grid;gap:16px;margin-top:32px;padding:0;list-style:none;counter-reset:s}
-@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
-.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--sh)}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;margin-bottom:12px}
-.steps p{color:var(--muted);font-size:.93rem;margin-top:6px}
-/* catalog */
-.filters{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:28px 0 20px;display:grid;gap:14px}
-@media(min-width:900px){.filters{grid-template-columns:1.4fr 1fr 1fr 1fr}}
-label,.lbl{font-weight:700;font-size:.88rem;display:block;margin-bottom:6px}
-input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-textarea{min-height:110px;resize:vertical}
-input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--err)}
-.count{color:var(--muted);margin-bottom:14px;font-weight:500}
-.grid{display:grid;gap:18px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh)}
-.tags,.stack{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:6px}
-.t-deg{background:var(--brand);color:var(--brand-ink)}
-.t-type{background:var(--tealbg);color:var(--teal)}
-.badge{font-size:.78rem;font-weight:500;padding:2px 9px;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
-.card .meta{display:flex;justify-content:space-between;align-items:end;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
-.price{font-size:1.35rem;font-weight:800}
-.price small{display:block;font-size:.72rem;font-weight:500;color:var(--muted)}
-.time{color:var(--muted);font-size:.88rem}
-.empty{text-align:center;padding:40px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:14px}
-.sec{margin-top:36px}
-.sechead{padding-left:14px;margin-bottom:16px}
-#secMinor .sechead{border-left:4px solid var(--teal)}#secMajor .sechead{border-left:4px solid var(--amber)}
-.sechead h3{font-size:1.5rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.sechead h3 small{font-size:.9rem;font-weight:500;color:var(--muted)}
-.sechead>p{color:var(--muted);margin:6px 0 10px}
-.spec{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.spec li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.85rem;font-weight:600}
-.lvl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.85rem;color:var(--muted)}.lvl b{color:var(--ink)}
-/* dialog */
-dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100% - 24px));max-height:88vh;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(5,12,25,.6)}
-.dlg{padding:24px;display:grid;gap:16px}
-.dlg h3{font-size:1.4rem}
-.dlg ul{margin:6px 0 0;padding-left:20px;color:var(--muted)}
-.dlg h4{margin:0;font-size:.95rem}
-.x{justify-self:end;background:none;border:2px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-/* form */
-.formbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--sh);margin-top:28px}
-.fg{display:grid;gap:16px}
-@media(min-width:720px){.fg{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
-.err{color:var(--err);font-size:.82rem;font-weight:500;min-height:1.1em;margin-top:4px}
-.ok{text-align:center;padding:24px 8px;display:grid;gap:14px;justify-items:center}
-.ok .big{width:64px;height:64px;border-radius:50%;background:var(--tealbg);color:var(--teal);display:grid;place-items:center;font-size:2rem;font-weight:800}
-.summary{text-align:left;background:var(--bg);border-radius:10px;padding:14px 18px;width:100%;max-width:520px;font-size:.92rem;color:var(--muted)}
-[hidden]{display:none!important}
-/* faq */
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-top:10px}
-summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:48px}
-details p{color:var(--muted);padding-bottom:16px}
-.trust{display:grid;gap:16px;margin-top:32px}
-@media(min-width:760px){.trust{grid-template-columns:1fr 1fr}}
-.contact{background:var(--brand);color:var(--brand-ink);border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start}
-footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);font-size:.9rem}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 6px 24px rgba(0,0,0,.3)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<header class="top">
- <div class="wrap nav">
-  <a class="logo" href="#top">Project<b>Forge</b></a>
-  <nav aria-label="Main"><ul>
-   <li><a href="#how">How it works</a></li><li><a href="#catalog">Projects</a></li><li><a href="#request">Custom request</a></li><li><a href="#faq">FAQ</a></li>
-  </ul></nav>
-  <a class="btn btn-s adm" href="admin.html">Admin</a>
-  <a class="btn btn-wa" data-wa="Hi ProjectForge, I want to know more about project options." href="#" target="_blank" rel="noopener">WhatsApp us</a>
- </div>
-</header>
-
-<main id="top">
-<section class="hero">
- <div class="wrap hero-grid">
-  <div>
-   <h1>Your minor or major project, built with you and ready for the viva.</h1>
-   <p class="sub">Pick a ready project or get a custom build. Every project comes with synopsis, report structure, a live demo and a viva walkthrough, so you can explain every line you submit.</p>
-   <div class="cta">
-    <a class="btn btn-p" href="#catalog">Browse Projects</a>
-    <a class="btn btn-s" href="#request">Request Custom Project</a>
-   </div>
-   <ul class="chips"><li>B.Tech</li><li>MCA</li><li>BCA</li><li>B.Sc.</li><li>Minor Project</li><li>Major Project</li></ul>
-  </div>
-  <aside class="ledger" aria-label="Sample milestone plan">
-   <h2>A typical Major Project plan</h2>
-   <ol>
-    <li class="done"><span class="tick">✓</span><span>Synopsis approved<small>Week 1 · 30% advance</small></span></li>
-    <li class="done"><span class="tick">✓</span><span>Database and module design<small>Week 2–3</small></span></li>
-    <li><span class="tick"></span><span>Working build and live demo<small>Week 5–7 · 40% on demo</small></span></li>
-    <li><span class="tick"></span><span>Report, PPT and viva prep<small>Week 8 · 30% on handover</small></span></li>
-   </ol>
-  </aside>
- </div>
-</section>
-
-<section id="how">
- <div class="wrap">
-  <h2>How it works</h2>
-  <p class="lead">Four clear steps, with payments tied to milestones you can see.</p>
-  <ol class="steps">
-   <li><h3>Pick or request a topic</h3><p>Choose from the catalog or share your own idea. We check it against your syllabus.</p></li>
-   <li><h3>Scope and milestone advance</h3><p>We fix features, timeline and price in writing. A small advance starts the work.</p></li>
-   <li><h3>Build and live demo</h3><p>You see progress at each milestone and a full demo on a video call.</p></li>
-   <li><h3>Handover, docs and viva prep</h3><p>Source code, report, PPT, setup help and a mock viva on your project.</p></li>
-  </ol>
- </div>
-</section>
-
-<section id="catalog" style="background:var(--surface);border-block:1px solid var(--line)">
- <div class="wrap">
-  <h2>Project catalog</h2>
-  <p class="lead">Filter by degree, type and domain, or search by title or tech stack.</p>
-  <form class="filters" role="search" onsubmit="return false">
-   <div><label for="q">Search title or tech stack</label><input id="q" type="search" placeholder="e.g. React, Python, MySQL" autocomplete="off"></div>
-   <div><label for="fDeg">Degree</label><select id="fDeg"><option value="">All degrees</option><option>B.Tech</option><option>MCA</option><option>Degree / BCA / B.Sc.</option></select></div>
-   <div><label for="fType">Project type</label><select id="fType"><option value="">All types</option><option>Minor</option><option>Major</option><option>Custom</option></select></div>
-   <div><label for="fDom">Domain</label><select id="fDom"><option value="">All domains</option><option>Web / Full-Stack</option><option>AI & Data Science</option><option>Mobile App</option><option>IoT & Cloud</option><option>DBMS & Systems</option></select></div>
-  </form>
-  <p class="count" id="count" aria-live="polite"></p>
-  <div class="sec" id="secMinor">
-   <div class="sechead"><h3>Minor Projects <small id="nMinor"></small></h3><p>Focused, smaller builds that are easier to explain in a viva. Ideal for semester minor projects.</p>
-   <ul class="spec"><li>2–3 weeks</li><li>≈1,000–3,000 lines of code</li><li>3–5 modules</li><li>Beginner to Intermediate</li></ul></div>
-   <div class="grid" id="gridMinor"></div>
-   <p style="text-align:center;margin-top:20px"><button class="btn btn-s" id="moreMinor" type="button" hidden>Show more Minor projects</button></p>
-  </div>
-  <div class="sec" id="secMajor">
-   <div class="sechead"><h3>Major Projects <small id="nMajor"></small></h3><p>Full-scale, multi-module systems with larger codebases, databases and deployment. Built for final-year major projects.</p>
-   <ul class="spec"><li>5–8 weeks</li><li>≈4,500–10,000 lines of code</li><li>6–10 modules</li><li>Advanced</li></ul></div>
-   <div class="grid" id="gridMajor"></div>
-   <p style="text-align:center;margin-top:20px"><button class="btn btn-s" id="moreMajor" type="button" hidden>Show more Major projects</button></p>
-  </div>
-  <div class="empty" id="empty" hidden>
-   <h3>No ready project matches these filters</h3>
-   <p class="lead" style="margin-inline:auto">Try clearing a filter, or tell us your topic and we will build it for you.</p>
-   <p style="margin-top:16px"><a class="btn btn-p" href="#request">Request Custom Project</a></p>
-  </div>
- </div>
-</section>
-
-<section id="request">
- <div class="wrap">
-  <h2>Request a custom project</h2>
-  <p class="lead">Share your idea and deadline. We reply on WhatsApp within a few hours with scope, timeline and price.</p>
-  <div class="formbox">
-   <form id="rf" novalidate>
-    <div class="fg">
-     <div><label for="name">Student name</label><input id="name" name="name" autocomplete="name" required><div class="err" data-for="name"></div></div>
-     <div><label for="wa">WhatsApp number</label><input id="wa" name="wa" type="tel" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="tel-national" required><div class="err" data-for="wa"></div></div>
-     <div><label for="college">College / University</label><input id="college" name="college" autocomplete="organization" required><div class="err" data-for="college"></div></div>
-     <div><label for="degree">Degree and branch</label><input id="degree" name="degree" placeholder="e.g. B.Tech CSE, MCA, BCA" required><div class="err" data-for="degree"></div></div>
-     <div><label for="ptype">Project type</label><select id="ptype" name="ptype" required><option value="">Select type</option><option>Minor Project</option><option>Major Project</option></select><div class="err" data-for="ptype"></div></div>
-     <div><label for="stack">Preferred tech stack</label><input id="stack" name="stack" placeholder="e.g. React + Node.js + MySQL"></div>
-     <div class="full"><label for="idea">Abstract / idea notes</label><textarea id="idea" name="idea" placeholder="Describe the problem, who will use it and any must-have features." required></textarea><div class="err" data-for="idea"></div></div>
-     <div><label for="deadline">Target deadline</label><input id="deadline" name="deadline" type="date" required><div class="err" data-for="deadline"></div></div>
-     <div style="display:flex;align-items:end"><button class="btn btn-d" type="submit" style="width:100%">Send request</button></div>
-    </div>
-   </form>
-   <div class="ok" id="ok" hidden tabindex="-1">
-    <div class="big" aria-hidden="true">✓</div>
-    <h3>Request received</h3>
-    <p class="lead" style="margin:0">Thanks, <b id="okName"></b>. We will contact you on WhatsApp at <b id="okNum"></b>. To get a faster reply, send these details to us now.</p>
-    <div class="summary" id="okSum"></div>
-    <div class="cta" style="justify-content:center"><a class="btn btn-wa" id="okWa" href="#" target="_blank" rel="noopener">Send details on WhatsApp</a><button class="btn btn-s" id="again" type="button">Submit another request</button></div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section id="faq" style="background:var(--surface);border-top:1px solid var(--line)">
- <div class="wrap">
-  <h2>Questions students ask us</h2>
-  <div class="trust">
-   <div>
-    <details open><summary>Can the project be customised for my college format?</summary><p>Yes. We adjust modules, database, UI and report structure to your university guidelines and guide’s feedback.</p></details>
-    <details><summary>Will you help me set it up and run it?</summary><p>Yes. We share a setup guide and help over a video call until the project runs on your laptop.</p></details>
-    <details><summary>How long does a project take?</summary><p>Minor projects usually take 1–3 weeks and major projects 3–8 weeks. Ready projects are faster. Tell us your deadline when you book.</p></details>
-    <details><summary>What is your refund and revision policy?</summary><p>You get up to 3 free revision rounds within the agreed scope. If we cannot deliver the agreed scope, the unused advance is refunded. Details are written into your scope note before you pay.</p></details>
-    <details><summary>Will I be able to explain the project in my viva?</summary><p>That is the point. Every handover includes a walkthrough of the code, database and flow, plus mock viva questions.</p></details>
-   </div>
-   <div class="contact">
-    <h3>Talk to us</h3>
-    <p>Replies on WhatsApp usually within a few hours, 10 AM – 9 PM IST, Monday to Saturday.</p>
-    <p><a href="tel:+916305349561">+91 63053 49561</a><br><a href="mailto:kranthichintu53@gmail.com">kranthichintu53@gmail.com</a></p>
-    <a class="btn btn-wa" data-wa="Hi ProjectForge, I have a question about a project." href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
-   </div>
-  </div>
- </div>
-</section>
-</main>
-
-<footer><div class="wrap">© 2026 ProjectForge. Projects are provided as guided learning and reference builds; follow your institution’s academic integrity rules. <a href="admin.html"><b>Admin login</b></a></div></footer>
-
-<a class="btn btn-wa fab" data-wa="Hi ProjectForge, I want to discuss my project." href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
-
-<dialog id="dlg" aria-labelledby="dTitle"><div class="dlg" id="dBody"></div></dialog>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-var WA_NUMBER="916305349561"; // WhatsApp number (country code + number)
-var DEG={"B.Tech":"B.Tech","MCA":"MCA","Degree / BCA / B.Sc.":"Degree / BCA / B.Sc."};
-var SUPABASE_URL="https://tamphpjuatnvmaucacek.supabase.co",SUPABASE_KEY="sb_publishable_tlFzxos4VFATx0kyoHA6zA_FfN8jyPn";
-var sb=null;try{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){}
-var P=[],shown={Minor:6,Major:6},loaded=false;
-var $=function(s){return document.querySelector(s)};
-var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
-function waLink(m){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(m)}
-document.querySelectorAll("[data-wa]").forEach(function(a){a.href=waLink(a.dataset.wa)});
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-
-function card(p){return '<article class="card"><div class="tags"><span class="tag t-deg">'+esc(p.deg)+'</span><span class="tag t-type">'+p.type+' Project</span></div><h3>'+esc(p.t)+'</h3><p class="time">'+esc(p.dom)+'</p><div class="stack">'+p.stack.map(function(s){return '<span class="badge">'+esc(s)+'</span>'}).join("")+'</div><div class="lvl"><span><b>'+esc(p.cx)+'</b></span>'+(p.loc?'<span>~'+p.loc.toLocaleString("en-IN")+' lines</span>':"")+(p.mod?'<span>'+p.mod+' modules</span>':"")+'</div><div class="meta"><div class="price"><small>Starting at</small>'+inr(p.price)+'</div><span class="time">'+p.time+'</span></div><button class="btn btn-d" data-id="'+p.id+'">View Details</button></article>'}
-function render(){
- if(!loaded){$("#count").textContent="Loading projects…";return}
- var q=$("#q").value.trim().toLowerCase(),d=$("#fDeg").value,t=$("#fType").value,m=$("#fDom").value,vis=0,tot=0;
- var list=P.filter(function(p){
-  if(d&&p.deg!==d)return false;
-  if(m&&p.dom!==m)return false;
-  if(q&&(p.t+" "+p.stack.join(" ")).toLowerCase().indexOf(q)<0)return false;
-  return true});
- ["Minor","Major"].forEach(function(k){
-  var l=list.filter(function(p){return p.type===k}),hide=(t&&t!==k)||!l.length;
-  $("#sec"+k).hidden=hide;
-  $("#grid"+k).innerHTML=l.slice(0,shown[k]).map(card).join("");
-  $("#more"+k).hidden=l.length<=shown[k];
-  $("#n"+k).textContent="("+l.length+" projects)";
-  if(!hide){vis++;tot+=l.length}});
- $("#empty").hidden=vis>0;
- $("#count").textContent=t==="Custom"?"Custom projects are built to your topic. Use the request form below.":tot+" of "+P.length+" ready projects";
- if(t==="Custom"){$("#empty").hidden=false}
-}
-["#q","#fDeg","#fType","#fDom"].forEach(function(s){$(s).addEventListener("input",function(){shown={Minor:6,Major:6};render()})});
-$("#catalog").addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(b)open(+b.dataset.id)});
-
-function open(id){
- var p=P.find(function(x){return x.id===id});
- var li=function(a){return "<ul>"+a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"};
- var msg="Hi ProjectForge, I want to book: "+p.t+" ("+DEG[p.deg]+", "+p.type+" Project, from "+inr(p.price)+"). Please share next steps.";
- $("#dBody").innerHTML='<button class="x" type="button" id="cx">Close</button><div class="tags"><span class="tag t-deg">'+DEG[p.deg]+'</span><span class="tag t-type">'+p.type+' Project</span></div><h3 id="dTitle">'+esc(p.t)+'</h3><p>'+esc(p.desc)+'</p><div class="stack">'+p.stack.map(function(s){return '<span class="badge">'+esc(s)+'</span>'}).join("")+'</div><p class="time">Level: <b>'+esc(p.cx)+'</b>'+(p.loc?' · About <b>'+p.loc.toLocaleString("en-IN")+'</b> lines of code':'')+(p.mod?' · <b>'+p.mod+'</b> modules':'')+'</p><div><h4>Key features</h4>'+li(p.feat)+'</div><div><h4>Deliverables</h4>'+li(p.del)+'</div><p class="time">Estimated timeline: <b>'+p.time+'</b>. Final price depends on your customisation.</p><div class="cta" style="align-items:center"><a class="btn btn-p" href="'+waLink(msg)+'" target="_blank" rel="noopener">Book This Project</a><span class="price"><small>Starting at</small>'+inr(p.price)+'</span></div>';
- $("#dlg").showModal();
- $("#cx").onclick=function(){$("#dlg").close()};
-}
-$("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
-
-/* form */
-var rules={
- name:function(v){return v.trim().length>=2||"Enter your full name."},
- wa:function(v){var n=v.replace(/[\s-]/g,"").replace(/^(\+?91)/,"");return /^[6-9]\d{9}$/.test(n)||"Enter a valid 10-digit Indian mobile number."},
- college:function(v){return v.trim().length>=3||"Enter your college or university."},
- degree:function(v){return v.trim().length>=2||"Enter your degree and branch."},
- ptype:function(v){return !!v||"Select Minor or Major."},
- idea:function(v){return v.trim().length>=20||"Add at least 20 characters about your idea."},
- deadline:function(v){if(!v)return "Choose a target deadline.";return new Date(v)>new Date(new Date().toDateString())||"Pick a date after today."}
-};
-var f=$("#rf");
-$("#deadline").min=new Date(Date.now()+864e5).toISOString().slice(0,10);
-function check(k){var el=f.elements[k],r=rules[k](el.value),ok=r===true;el.setAttribute("aria-invalid",!ok);f.querySelector('[data-for="'+k+'"]').textContent=ok?"":r;return ok}
-Object.keys(rules).forEach(function(k){f.elements[k].addEventListener("blur",function(){check(k)})});
-f.addEventListener("submit",function(e){
- e.preventDefault();
- var bad=Object.keys(rules).filter(function(k){return !check(k)});
- if(bad.length){f.elements[bad[0]].focus();return}
- var v=function(k){return f.elements[k].value.trim()};
- var num="+91 "+v("wa").replace(/[\s-]/g,"").replace(/^(\+?91)/,"");
- var lines=["Name: "+v("name"),"College: "+v("college"),"Degree: "+v("degree"),"Type: "+v("ptype"),"Stack: "+(v("stack")||"Open to suggestions"),"Deadline: "+v("deadline"),"Idea: "+v("idea")];
- $("#okName").textContent=v("name");$("#okNum").textContent=num;
- $("#okSum").innerHTML=lines.map(function(l){return "<div>"+esc(l)+"</div>"}).join("");
- $("#okWa").href=waLink("Hi ProjectForge, custom project request:\n"+lines.join("\n"));
- try{if(sb)sb.from("requests").insert({name:v("name"),whatsapp:num,college:v("college"),degree_branch:v("degree"),project_type:v("ptype"),tech_stack:v("stack"),idea:v("idea"),deadline:v("deadline")}).then(function(){})}catch(e){}
- f.hidden=true;$("#ok").hidden=false;$("#ok").focus();
-});
-$("#again").onclick=function(){f.reset();f.hidden=false;$("#ok").hidden=true;f.elements.name.focus()};
-function load(){
- if(!sb){$("#count").textContent="Catalog is not connected yet.";return}
- sb.from("projects").select("*").eq("active",true).order("id",{ascending:false}).then(function(r){
-  if(r.error){$("#count").textContent="Could not load projects. Please refresh or WhatsApp us.";return}
-  P=r.data.map(function(x){return {id:x.id,t:x.title,deg:x.degree,type:x.type,dom:x.domain,stack:x.stack||[],time:x.timeline,price:x.price,desc:x.description,feat:x.features||[],del:x.deliverables||[],cx:x.complexity||"Intermediate",loc:x.code_lines||0,mod:x.modules||0}});
-  loaded=true;render()})}
-$("#moreMinor").onclick=function(){shown.Minor+=6;render()};$("#moreMajor").onclick=function(){shown.Major+=6;render()};
-load();
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ProjectForge – Guided Minor &amp; Major Projects for B.Tech, MCA &amp; Degree</title>
+    <meta
+      name="description"
+      content="Get guided minor and major academic projects with clean source code, IEEE-format documentation, live demos, and 1-on-1 viva prep for B.Tech, MCA, BCA &amp; B.Sc."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ProjectForge" />
+    <meta property="og:title" content="ProjectForge – Guided Minor &amp; Major Academic Projects" />
+    <meta
+      property="og:description"
+      content="Ready and custom B.Tech, MCA, BCA &amp; B.Sc. projects with modular source code, synopsis, report, PPT, and live viva walkthroughs."
+    />
+    <meta property="og:image" content="./assets/og_projectforge_banner_1796053599661-BQeiujt3.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ProjectForge – Guided Minor &amp; Major Academic Projects" />
+    <meta
+      name="twitter:description"
+      content="Ready and custom B.Tech, MCA, BCA &amp; B.Sc. projects with modular source code, documentation, and live viva walkthroughs."
+    />
+    <meta name="twitter:image" content="./assets/og_projectforge_banner_1796053599661-BQeiujt3.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "ProjectForge",
+        "description": "Guided minor and major academic software project studio for B.Tech, MCA, BCA, and B.Sc. students with live code walkthroughs, documentation, and viva preparation.",
+        "email": "kranthichintu53@gmail.com",
+        "telephone": "+91-6305349561",
+        "areaServed": "IN",
+        "serviceType": "Academic Project Mentoring and Custom Software Builds"
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-Drv8LDr8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-vT2HHMYI.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

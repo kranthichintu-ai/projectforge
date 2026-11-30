@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kranthichintu-ai.github.io/projectforge/sitemap.xml
