@@ -38,8 +38,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav ul{display:none;list-style:none;margin:0;padding:0;gap:22px}
 .nav ul a{text-decoration:none;font-weight:500;color:var(--muted)}
 .nav ul a:hover{color:var(--ink)}
-.adm{display:none}@media(min-width:560px){.adm{display:inline-flex}}
-.nav .btn{min-height:40px;padding:0 14px;font-size:.9rem}
+.nav{gap:8px}.logo{font-size:1.1rem}.nav .btn{padding:0 10px}@media(min-width:560px){.logo{font-size:1.25rem}.nav .btn{padding:0 14px}}
+.nav .btn{min-height:40px;padding:0 10px;font-size:.85rem}
 @media(min-width:820px){.nav ul{display:flex}}
 /* hero */
 .hero{padding:48px 0 56px;background:linear-gradient(180deg,var(--surface),var(--bg))}
@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
   <nav aria-label="Main"><ul>
    <li><a href="#how">How it works</a></li><li><a href="#catalog">Projects</a></li><li><a href="#request">Custom request</a></li><li><a href="#faq">FAQ</a></li>
   </ul></nav>
-  <a class="btn btn-s adm" href="admin.html">Admin login</a>
+  <a class="btn btn-s adm" href="admin.html">Admin</a>
   <a class="btn btn-wa" data-wa="Hi ProjectForge, I want to know more about project options." href="#" target="_blank" rel="noopener">WhatsApp us</a>
  </div>
 </header>
