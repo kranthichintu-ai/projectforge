@@ -76,7 +76,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps p{color:var(--muted);font-size:.93rem;margin-top:6px}
 /* catalog */
 .filters{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:28px 0 20px;display:grid;gap:14px}
-@media(min-width:900px){.filters{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+@media(min-width:900px){.filters{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}}
 label,.lbl{font-weight:700;font-size:.88rem;display:block;margin-bottom:6px}
 input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 textarea{min-height:110px;resize:vertical}
@@ -106,6 +106,24 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .spec li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.85rem;font-weight:600}
 .lvl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.85rem;color:var(--muted)}.lvl b{color:var(--ink)}
 .why{display:grid;gap:12px;margin:24px 0 8px;padding:0;list-style:none}@media(min-width:760px){.why{grid-template-columns:repeat(4,1fr)}}.why li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.why b{display:block;margin-bottom:4px}.why span{color:var(--muted);font-size:.9rem}
+.snav{display:flex;gap:18px;overflow-x:auto;padding:0 20px 10px;white-space:nowrap}.snav a{text-decoration:none;font-weight:600;font-size:.9rem;color:var(--muted)}
+@media(min-width:820px){.snav{display:none}}
+html{scroll-padding-top:calc(108px + env(safe-area-inset-top,0px))}@media(min-width:820px){html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}}
+.tgl{display:none;padding:0 12px!important}@media(min-width:480px){.tgl{display:inline-flex}}
+.band{background:var(--brand);color:var(--brand-ink);padding:22px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;text-align:center}@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}.stats span{opacity:.8;font-size:.88rem}
+.doms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:24px 0 0}@media(min-width:720px){.doms{grid-template-columns:repeat(5,1fr)}}
+.dom{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}.dom b{display:block;font-size:.95rem}.dom span{color:var(--muted);font-size:.82rem}.dom.on,.dom:hover{border-color:var(--teal)}
+.card{position:relative}.heart{position:absolute;top:12px;right:12px;width:40px;height:40px;min-height:40px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.1rem;cursor:pointer;padding:0}.heart[aria-pressed="true"]{color:#d0245b;border-color:#d0245b}
+.card .tags{padding-right:48px}
+.skel{height:230px;border-radius:14px;background:linear-gradient(90deg,var(--line),var(--bg),var(--line));background-size:200% 100%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+.est{display:grid;gap:18px}@media(min-width:820px){.est{grid-template-columns:1.1fr .9fr}}
+.res{background:var(--brand);color:var(--brand-ink);border-radius:16px;padding:22px;display:grid;gap:8px;align-content:start;margin-top:28px}.res .amt{font-size:2rem;font-weight:800;letter-spacing:-.02em}.res small{opacity:.85}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.chk input{width:22px;min-height:22px;margin-top:3px;flex:none}
+.act{display:flex;flex-wrap:wrap;gap:8px}.sm2{min-height:40px;padding:0 14px;font-size:.9rem}
+.toprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
 /* dialog */
 dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100% - 24px));max-height:88vh;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(5,12,25,.6)}
@@ -140,11 +158,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
  <div class="wrap nav">
   <a class="logo" href="#top">Project<b>Forge</b></a>
   <nav aria-label="Main"><ul>
-   <li><a href="#how">How it works</a></li><li><a href="#catalog">Projects</a></li><li><a href="#request">Custom request</a></li><li><a href="#faq">FAQ</a></li>
+   <li><a href="#how">How it works</a></li><li><a href="#catalog">Projects</a></li><li><a href="#estimate">Quote estimator</a></li><li><a href="#request">Custom request</a></li><li><a href="#faq">FAQ</a></li>
   </ul></nav>
+  <button class="btn btn-s tgl" id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 000 18z" fill="currentColor"/></svg></button>
   <a class="btn btn-s adm" href="admin.html">Admin</a>
   <a class="btn btn-wa" data-wa="Hi ProjectForge, I want to know more about project options." href="#" target="_blank" rel="noopener">WhatsApp us</a>
  </div>
+<nav class="snav" aria-label="Sections"><a href="#how">How it works</a><a href="#catalog">Projects</a><a href="#estimate">Quote</a><a href="#request">Request</a><a href="#faq">FAQ</a></nav>
 </header>
 
 <main id="top">
@@ -171,6 +191,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
  </div>
 </section>
 
+<div class="band"><div class="wrap stats"><div><b id="sTot">—</b><span>Ready projects</span></div><div><b id="sMM">—</b><span>Minor / Major</span></div><div><b>5</b><span>Domains covered</span></div><div><b id="sMin">—</b><span>Starting price</span></div></div></div>
+
 <section id="how">
  <div class="wrap">
   <h2>How it works</h2>
@@ -187,14 +209,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
 <section id="catalog" style="background:var(--surface);border-block:1px solid var(--line)">
  <div class="wrap">
   <h2>Project catalog</h2>
-  <p class="lead">Filter by degree, type and domain, or search by title or tech stack.</p>
+  <p class="lead">Browse by domain, or filter by degree and type and search by title or tech stack.</p>
+  <div class="doms" id="doms" role="group" aria-label="Browse by domain"></div>
   <form class="filters" role="search" onsubmit="return false">
    <div><label for="q">Search title or tech stack</label><input id="q" type="search" placeholder="e.g. React, Python, MySQL" autocomplete="off"></div>
    <div><label for="fDeg">Degree</label><select id="fDeg"><option value="">All degrees</option><option>B.Tech</option><option>MCA</option><option>Degree / BCA / B.Sc.</option></select></div>
    <div><label for="fType">Project type</label><select id="fType"><option value="">All types</option><option>Minor</option><option>Major</option><option>Custom</option></select></div>
+   <div><label for="fSort">Sort by</label><select id="fSort"><option value="new">Newest</option><option value="plow">Price: low to high</option><option value="phigh">Price: high to low</option><option value="cx">Complexity</option></select></div>
    <div><label for="fDom">Domain</label><select id="fDom"><option value="">All domains</option><option>Web / Full-Stack</option><option>AI & Data Science</option><option>Mobile App</option><option>IoT & Cloud</option><option>DBMS & Systems</option></select></div>
   </form>
-  <p class="count" id="count" aria-live="polite"></p>
+  <div class="toprow"><p class="count" id="count" aria-live="polite" style="margin:0"></p><div class="act"><button class="btn btn-s sm2" id="savedBtn" type="button" aria-pressed="false">♡ Saved (0)</button><button class="btn btn-s sm2" id="clearBtn" type="button">Clear filters</button></div></div>
   <div class="sec" id="secMinor">
    <div class="sechead"><h3>Minor Projects <small id="nMinor"></small></h3><p>Focused, smaller builds that are easier to explain in a viva. Ideal for semester minor projects.</p>
    <ul class="spec"><li>2–3 weeks</li><li>≈1,000–3,000 lines of code</li><li>3–5 modules</li><li>Beginner to Intermediate</li></ul></div>
@@ -215,6 +239,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
  </div>
 </section>
 
+<section id="estimate"><div class="wrap"><h2>Instant quote estimator</h2>
+  <p class="lead">Get an indicative price range based on the average of similar projects in our catalog. Your exact quote is confirmed after we review your scope.</p>
+  <div class="est"><div class="formbox"><div class="fg">
+   <div><label for="eType">Project type</label><select id="eType"><option>Minor</option><option>Major</option></select></div>
+   <div><label for="eCx">Complexity</label><select id="eCx"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+   <div class="full"><label class="chk"><input type="checkbox" id="eCus"> I need custom features beyond a ready project</label></div>
+   <div class="full"><label class="chk"><input type="checkbox" id="eExp"> I need express delivery (shorter than the usual timeline)</label></div>
+  </div></div>
+  <div class="res" aria-live="polite"><small>Indicative estimate</small><div class="amt" id="eAmt">—</div><small id="eNote"></small>
+   <div class="act" style="margin-top:8px"><a class="btn btn-p" id="eWa" href="#" target="_blank" rel="noopener">Get exact quote on WhatsApp</a><button class="btn btn-s" id="eReq" type="button" style="color:var(--brand-ink);border-color:var(--brand-ink)">Use in request form</button></div></div></div></div></section>
+
 <section id="request">
  <div class="wrap">
   <h2>Request a custom project</h2>
@@ -230,6 +265,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
      <div><label for="stack">Preferred tech stack</label><input id="stack" name="stack" placeholder="e.g. React + Node.js + MySQL"></div>
      <div class="full"><label for="idea">Abstract / idea notes</label><textarea id="idea" name="idea" placeholder="Describe the problem, who will use it and any must-have features." required></textarea><div class="err" data-for="idea"></div></div>
      <div><label for="deadline">Target deadline</label><input id="deadline" name="deadline" type="date" required><div class="err" data-for="deadline"></div></div>
+     <div class="full"><label class="chk"><input type="checkbox" id="consent" name="consent"> <span>I agree to be contacted on WhatsApp about this request and accept the <a href="#" data-doc="privacy">Privacy Policy</a>.</span></label><div class="err" data-for="consent"></div></div>
      <div style="display:flex;align-items:end"><button class="btn btn-d" type="submit" style="width:100%">Send request</button></div>
     </div>
    </form>
@@ -268,10 +304,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 96px;color:var(--muted);f
 </section>
 </main>
 
-<footer><div class="wrap">© 2026 ProjectForge. Projects are provided as guided learning and reference builds; follow your institution’s academic integrity rules. <a href="admin.html"><b>Admin login</b></a></div></footer>
+<footer><div class="wrap">© 2026 ProjectForge. Projects are provided as guided learning and reference builds; follow your institution’s academic integrity rules. <br><a href="#" data-doc="privacy">Privacy Policy</a> · <a href="#" data-doc="terms">Terms of Service</a> · <a href="#" data-doc="refund">Refund &amp; Revision Policy</a> · <a href="admin.html"><b>Admin login</b></a></div></footer>
 
 <a class="btn btn-wa fab" data-wa="Hi ProjectForge, I want to discuss my project." href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 
+<dialog id="docd" aria-label="Policy"><div class="dlg" id="docb"></div></dialog>
 <dialog id="dlg" aria-labelledby="dTitle"><div class="dlg" id="dBody"></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -287,15 +324,17 @@ function waLink(m){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent
 document.querySelectorAll("[data-wa]").forEach(function(a){a.href=waLink(a.dataset.wa)});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-function card(p){return '<article class="card"><div class="tags"><span class="tag t-deg">'+esc(p.deg)+'</span><span class="tag t-type">'+p.type+' Project</span></div><h3>'+esc(p.t)+'</h3><p class="time">'+esc(p.dom)+'</p><div class="stack">'+p.stack.map(function(s){return '<span class="badge">'+esc(s)+'</span>'}).join("")+'</div><div class="lvl"><span><b>'+esc(p.cx)+'</b></span>'+(p.loc?'<span>~'+p.loc.toLocaleString("en-IN")+' lines</span>':"")+(p.mod?'<span>'+p.mod+' modules</span>':"")+'</div><div class="meta"><div class="price"><small>Starting at</small>'+inr(p.price)+'</div><span class="time">'+p.time+'</span></div><button class="btn btn-d" data-id="'+p.id+'">View Details</button></article>'}
+function card(p){return '<article class="card"><button class="heart" data-save="'+p.id+'" aria-pressed="'+(saved.indexOf(p.id)>=0)+'" aria-label="Save project">'+(saved.indexOf(p.id)>=0?"♥":"♡")+'</button><div class="tags"><span class="tag t-deg">'+esc(p.deg)+'</span><span class="tag t-type">'+p.type+' Project</span></div><h3>'+esc(p.t)+'</h3><p class="time">'+esc(p.dom)+'</p><div class="stack">'+p.stack.map(function(s){return '<span class="badge">'+esc(s)+'</span>'}).join("")+'</div><div class="lvl"><span><b>'+esc(p.cx)+'</b></span>'+(p.loc?'<span>~'+p.loc.toLocaleString("en-IN")+' lines</span>':"")+(p.mod?'<span>'+p.mod+' modules</span>':"")+'</div><div class="meta"><div class="price"><small>Starting at</small>'+inr(p.price)+'</div><span class="time">'+p.time+'</span></div><button class="btn btn-d" data-id="'+p.id+'">View Details</button></article>'}
 function render(){
  if(!loaded){$("#count").textContent="Loading projects…";return}
  var q=$("#q").value.trim().toLowerCase(),d=$("#fDeg").value,t=$("#fType").value,m=$("#fDom").value,vis=0,tot=0;
  var list=P.filter(function(p){
   if(d&&p.deg!==d)return false;
   if(m&&p.dom!==m)return false;
+  if(onlySaved&&saved.indexOf(p.id)<0)return false;
   if(q&&(p.t+" "+p.stack.join(" ")).toLowerCase().indexOf(q)<0)return false;
   return true});
+ var so=$("#fSort").value,CXO={Beginner:1,Intermediate:2,Advanced:3};if(so==="plow")list.sort(function(a,b){return a.price-b.price});else if(so==="phigh")list.sort(function(a,b){return b.price-a.price});else if(so==="cx")list.sort(function(a,b){return CXO[a.cx]-CXO[b.cx]});
  ["Minor","Major"].forEach(function(k){
   var l=list.filter(function(p){return p.type===k}),hide=(t&&t!==k)||!l.length;
   $("#sec"+k).hidden=hide;
@@ -306,19 +345,21 @@ function render(){
  $("#empty").hidden=vis>0;
  $("#count").textContent=t==="Custom"?"Custom projects are built to your topic. Use the request form below.":tot+" of "+P.length+" ready projects";
  if(t==="Custom"){$("#empty").hidden=false}
+ meta();
 }
-["#q","#fDeg","#fType","#fDom"].forEach(function(s){$(s).addEventListener("input",function(){shown={Minor:6,Major:6};render()})});
+["#q","#fDeg","#fType","#fDom","#fSort"].forEach(function(s){$(s).addEventListener("input",function(){shown={Minor:6,Major:6};render()})});
 $("#catalog").addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(b)open(+b.dataset.id)});
 
 function open(id){
  var p=P.find(function(x){return x.id===id});
  var li=function(a){return "<ul>"+a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"};
  var msg="Hi ProjectForge, I want to book: "+p.t+" ("+DEG[p.deg]+", "+p.type+" Project, from "+inr(p.price)+"). Please share next steps.";
- $("#dBody").innerHTML='<button class="x" type="button" id="cx">Close</button><div class="tags"><span class="tag t-deg">'+DEG[p.deg]+'</span><span class="tag t-type">'+p.type+' Project</span></div><h3 id="dTitle">'+esc(p.t)+'</h3><p>'+esc(p.desc)+'</p><div class="stack">'+p.stack.map(function(s){return '<span class="badge">'+esc(s)+'</span>'}).join("")+'</div><p class="time">Level: <b>'+esc(p.cx)+'</b>'+(p.loc?' · About <b>'+p.loc.toLocaleString("en-IN")+'</b> lines of code':'')+(p.mod?' · <b>'+p.mod+'</b> modules':'')+'</p><div><h4>Key features</h4>'+li(p.feat)+'</div><div><h4>Deliverables</h4>'+li(p.del)+'</div><p class="time">Estimated timeline: <b>'+p.time+'</b>. Final price depends on your customisation.</p><div class="cta" style="align-items:center"><a class="btn btn-p" href="'+waLink(msg)+'" target="_blank" rel="noopener">Book This Project</a><span class="price"><small>Starting at</small>'+inr(p.price)+'</span></div>';
- $("#dlg").showModal();
+ $("#dBody").innerHTML='<button class="x" type="button" id="cx">Close</button><div class="tags"><span class="tag t-deg">'+DEG[p.deg]+'</span><span class="tag t-type">'+p.type+' Project</span></div><h3 id="dTitle">'+esc(p.t)+'</h3><p>'+esc(p.desc)+'</p><div class="stack">'+p.stack.map(function(s){return '<span class="badge">'+esc(s)+'</span>'}).join("")+'</div><p class="time">Level: <b>'+esc(p.cx)+'</b>'+(p.loc?' · About <b>'+p.loc.toLocaleString("en-IN")+'</b> lines of code':'')+(p.mod?' · <b>'+p.mod+'</b> modules':'')+'</p><div><h4>Key features</h4>'+li(p.feat)+'</div><div><h4>Deliverables</h4>'+li(p.del)+'</div><p class="time">Estimated timeline: <b>'+p.time+'</b>. Final price depends on your customisation.</p><div class="cta" style="align-items:center"><a class="btn btn-p" href="'+waLink(msg)+'" target="_blank" rel="noopener">Book This Project</a><button class="btn btn-s" type="button" data-save="'+p.id+'">'+(saved.indexOf(p.id)>=0?"♥ Saved":"♡ Save")+'</button><button class="btn btn-s" type="button" id="shr">Share</button><span class="price"><small>Starting at</small>'+inr(p.price)+'</span></div>';
+ history.replaceState(null,"","#project-"+id);$("#dlg").showModal();$("#shr").onclick=function(){var u=location.origin+location.pathname+"#project-"+id,x=this;if(navigator.share){navigator.share({title:p.t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){x.textContent="Link copied"})}};
  $("#cx").onclick=function(){$("#dlg").close()};
 }
 $("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
+$("#dlg").addEventListener("close",function(){if(location.hash.indexOf("#project-")===0)history.replaceState(null,"","#catalog")});
 
 /* form */
 var rules={
@@ -330,9 +371,10 @@ var rules={
  idea:function(v){return v.trim().length>=20||"Add at least 20 characters about your idea."},
  deadline:function(v){if(!v)return "Choose a target deadline.";return new Date(v)>new Date(new Date().toDateString())||"Pick a date after today."}
 };
+rules.consent=function(v){return v===true||"Please accept to continue."};
 var f=$("#rf");
 $("#deadline").min=new Date(Date.now()+864e5).toISOString().slice(0,10);
-function check(k){var el=f.elements[k],r=rules[k](el.value),ok=r===true;el.setAttribute("aria-invalid",!ok);f.querySelector('[data-for="'+k+'"]').textContent=ok?"":r;return ok}
+function check(k){var el=f.elements[k],r=rules[k](el.type==="checkbox"?el.checked:el.value),ok=r===true;el.setAttribute("aria-invalid",!ok);f.querySelector('[data-for="'+k+'"]').textContent=ok?"":r;return ok}
 Object.keys(rules).forEach(function(k){f.elements[k].addEventListener("blur",function(){check(k)})});
 f.addEventListener("submit",function(e){
  e.preventDefault();
@@ -348,12 +390,48 @@ f.addEventListener("submit",function(e){
  f.hidden=true;$("#ok").hidden=false;$("#ok").focus();
 });
 $("#again").onclick=function(){f.reset();f.hidden=false;$("#ok").hidden=true;f.elements.name.focus()};
+var saved=[],onlySaved=false,DOMS=["Web / Full-Stack","AI & Data Science","Mobile App","IoT & Cloud","DBMS & Systems"],CFG={custom:1.25,express:1.2,spread:0.15};
+try{saved=JSON.parse(localStorage.getItem("pf_saved")||"[]")}catch(e){}
+function toggleSave(id){var i=saved.indexOf(id);if(i<0)saved.push(id);else saved.splice(i,1);try{localStorage.setItem("pf_saved",JSON.stringify(saved))}catch(e){}render()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-save]");if(!b)return;var id=+b.dataset.save;toggleSave(id);if(b.classList.contains("btn"))b.textContent=saved.indexOf(id)>=0?"♥ Saved":"♡ Save"});
+function meta(){
+ $("#savedBtn").textContent=(onlySaved?"♥":"♡")+" Saved ("+saved.length+")";$("#savedBtn").setAttribute("aria-pressed",onlySaved);
+ var mi=P.filter(function(p){return p.type==="Minor"}).length,mn=P.length?Math.min.apply(null,P.map(function(p){return p.price})):0;
+ $("#sTot").textContent=P.length;$("#sMM").textContent=mi+" / "+(P.length-mi);$("#sMin").textContent=P.length?inr(mn):"—";
+ $("#doms").innerHTML=DOMS.map(function(d){var n=P.filter(function(p){return p.dom===d}).length;return '<button class="dom'+($("#fDom").value===d?" on":"")+'" type="button" data-dom="'+esc(d)+'"><b>'+esc(d)+'</b><span>'+n+' projects</span></button>'}).join("");
+ estimate()}
+$("#doms").addEventListener("click",function(e){var b=e.target.closest("[data-dom]");if(!b)return;$("#fDom").value=$("#fDom").value===b.dataset.dom?"":b.dataset.dom;shown={Minor:6,Major:6};render();$("#count").scrollIntoView({behavior:"smooth",block:"center"})});
+$("#savedBtn").onclick=function(){onlySaved=!onlySaved;shown={Minor:6,Major:6};render()};
+$("#clearBtn").onclick=function(){$("#q").value="";$("#fDeg").value="";$("#fType").value="";$("#fDom").value="";$("#fSort").value="new";onlySaved=false;shown={Minor:6,Major:6};render()};
+var lastEst="";
+function estimate(){
+ var t=$("#eType").value,cx=$("#eCx").value,l=P.filter(function(p){return p.type===t&&p.cx===cx});
+ if(!l.length)l=P.filter(function(p){return p.type===t});
+ if(!l.length){$("#eAmt").textContent="—";$("#eNote").textContent="The estimate appears once projects load.";return}
+ var b=l.reduce(function(s,p){return s+p.price},0)/l.length,cu=$("#eCus").checked,ex=$("#eExp").checked;
+ if(cu)b*=CFG.custom;if(ex)b*=CFG.express;
+ var lo=Math.round(b*(1-CFG.spread)/100)*100,hi=Math.round(b*(1+CFG.spread)/100)*100;
+ lastEst=t+" project, "+cx+" complexity"+(cu?", custom features":"")+(ex?", express delivery":"")+". Indicative estimate: "+inr(lo)+" – "+inr(hi);
+ $("#eAmt").textContent=inr(lo)+" – "+inr(hi);
+ $("#eNote").textContent="Based on "+l.length+" similar "+t+" projects in the catalog. Final price is confirmed after scope review.";
+ $("#eWa").href=waLink("Hi ProjectForge, I need a quote for a "+lastEst+".")}
+["#eType","#eCx","#eCus","#eExp"].forEach(function(s){$(s).addEventListener("input",estimate)});
+$("#eReq").onclick=function(){$("#ptype").value=$("#eType").value+" Project";if(!$("#idea").value)$("#idea").value=lastEst;$("#request").scrollIntoView({behavior:"smooth"});$("#name").focus({preventScroll:true})};
+(function(){var r=document.documentElement;try{var t=localStorage.getItem("pf_theme");if(t)r.setAttribute("data-theme",t)}catch(e){}
+$("#theme").onclick=function(){var d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches),n=d?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("pf_theme",n)}catch(e){}}})();
+var DOCS={privacy:["Privacy Policy","<p>ProjectForge collects only what you submit: your name, WhatsApp number, college, degree and branch, project type, preferred tech stack, idea notes and deadline.</p><p>We use this information only to reply to you, prepare a quote and deliver your project. We do not sell your data or share it with advertisers.</p><p>Requests are stored in a secured cloud database and are visible only to the ProjectForge team. Saved projects and your theme choice are kept on your own device.</p><p>To see, correct or delete your data, message us on WhatsApp or email kranthichintu53@gmail.com and we will act on your request.</p>"],
+terms:["Terms of Service","<p><b>Scope.</b> Features, timeline and price are agreed in writing before work starts. Changes outside the agreed scope may change the price and timeline.</p><p><b>Payments.</b> Payments are tied to the milestones agreed in your scope note.</p><p><b>Academic integrity.</b> Projects are provided as guided learning and reference builds. You are responsible for following your college or university rules and for understanding the work you submit.</p><p><b>Your responsibilities.</b> Share accurate requirements and review milestones on time.</p><p><b>No guarantee of marks.</b> We do not guarantee grades or evaluation results.</p>"],
+refund:["Refund & Revision Policy","<p>Each project includes up to 3 free revision rounds within the agreed scope.</p><p>If we are unable to deliver the agreed scope, the unused part of your advance is refunded.</p><p>Requests outside the agreed scope are treated as new work and quoted separately.</p><p>Refund details are written in your scope note before you pay.</p>"]};
+document.addEventListener("click",function(e){var a=e.target.closest("[data-doc]");if(!a)return;e.preventDefault();var d=DOCS[a.dataset.doc];$("#docb").innerHTML='<button class="x" type="button" id="dx">Close</button><h3>'+esc(d[0])+'</h3>'+d[1];$("#docd").showModal();$("#dx").onclick=function(){$("#docd").close()}});
+$("#docd").addEventListener("click",function(e){if(e.target===this)this.close()});
 function load(){
+
  if(!sb){$("#count").textContent="Catalog is not connected yet.";return}
+ $("#gridMinor").innerHTML=$("#gridMajor").innerHTML='<div class="skel"></div>'.repeat(3);
  sb.from("projects").select("*").eq("active",true).order("id",{ascending:false}).then(function(r){
   if(r.error){$("#count").textContent="Could not load projects. Please refresh or WhatsApp us.";return}
   P=r.data.map(function(x){return {id:x.id,t:x.title,deg:x.degree,type:x.type,dom:x.domain,stack:x.stack||[],time:x.timeline,price:x.price,desc:x.description,feat:x.features||[],del:x.deliverables||[],cx:x.complexity||"Intermediate",loc:x.code_lines||0,mod:x.modules||0}});
-  loaded=true;render()})}
+  loaded=true;render();var hm=location.hash.match(/^#project-(\d+)$/);if(hm&&P.some(function(x){return x.id==+hm[1]}))open(+hm[1])})}
 $("#moreMinor").onclick=function(){shown.Minor+=6;render()};$("#moreMajor").onclick=function(){shown.Major+=6;render()};
 load();
 </script>
