@@ -343,7 +343,7 @@ function render(){
   $("#n"+k).textContent="("+l.length+" projects)";
   if(!hide){vis++;tot+=l.length}});
  $("#empty").hidden=vis>0;
- $("#count").textContent=t==="Custom"?"Custom projects are built to your topic. Use the request form below.":tot+" of "+P.length+" ready projects";
+ $("#count").textContent=!P.length?"No projects are published yet. Check back soon or request a custom project.":t==="Custom"?"Custom projects are built to your topic. Use the request form below.":tot+" of "+P.length+" ready projects";
  if(t==="Custom"){$("#empty").hidden=false}
  meta();
 }
@@ -429,7 +429,7 @@ function load(){
  if(!sb){$("#count").textContent="Catalog is not connected yet.";return}
  $("#gridMinor").innerHTML=$("#gridMajor").innerHTML='<div class="skel"></div>'.repeat(3);
  sb.from("projects").select("*").eq("active",true).order("id",{ascending:false}).then(function(r){
-  if(r.error){$("#count").textContent="Could not load projects. Please refresh or WhatsApp us.";return}
+  if(r.error){$("#count").textContent="Could not load projects ("+r.error.message+"). Please refresh or WhatsApp us.";return}
   P=r.data.map(function(x){return {id:x.id,t:x.title,deg:x.degree,type:x.type,dom:x.domain,stack:x.stack||[],time:x.timeline,price:x.price,desc:x.description,feat:x.features||[],del:x.deliverables||[],cx:x.complexity||"Intermediate",loc:x.code_lines||0,mod:x.modules||0}});
   loaded=true;render();var hm=location.hash.match(/^#project-(\d+)$/);if(hm&&P.some(function(x){return x.id==+hm[1]}))open(+hm[1])})}
 $("#moreMinor").onclick=function(){shown.Minor+=6;render()};$("#moreMajor").onclick=function(){shown.Major+=6;render()};
