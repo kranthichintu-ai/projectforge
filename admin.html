@@ -55,7 +55,7 @@ dialog::backdrop{background:rgba(5,12,25,.6)}
   <div class="st" id="st"></div>
   <div class="bar">
    <div class="row"><input id="fs" placeholder="Search title or tech stack" style="max-width:280px"><select id="ft" style="max-width:150px"><option value="">All types</option><option>Minor</option><option>Major</option></select></div>
-   <div class="row"><span class="mu" id="cnt"></span><button class="s sm" id="tpl">CSV template</button><button class="s sm" id="imp">Import CSV</button><input type="file" id="file" accept=".csv" hidden><button class="a" id="add">Add project</button></div>
+   <div class="row"><span class="mu" id="cnt"></span><button class="s sm" id="exp">Export CSV</button><button class="s sm" id="tpl">CSV template</button><button class="s sm" id="imp">Import CSV</button><input type="file" id="file" accept=".csv" hidden><button class="a" id="add">Add project</button></div>
   </div>
   <div id="pmsg"></div>
   <div class="box tw"><table><thead><tr><th>Title</th><th>Degree</th><th>Type</th><th>Price ₹</th><th>Live</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
@@ -154,6 +154,7 @@ function parseCSV(t){var R=[],r=[],c="",q=false;for(var i=0;i<t.length;i++){var 
 $("#tpl").onclick=function(){
  var s=HEAD.join(",")+'\n"Sample Project","B.Tech","Major","Web / Full-Stack","React|Node.js|MySQL","6 weeks",14999,"One-line description","Feature one|Feature two","Source code|Report|PPT|Viva prep",Advanced,6000,8\n';
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/csv"}));a.download="projects-template.csv";a.click()};
+$("#exp").onclick=function(){var H=["title","degree","type","domain","stack","timeline","price","description","features","deliverables","complexity","code_lines","modules"],q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};var L=[H.join(",")].concat(rows.map(function(p){return H.map(function(k){var v=p[k];if(Array.isArray(v))v=v.join("|");return q(v)}).join(",")}));var el=document.createElement("a");el.href=URL.createObjectURL(new Blob([L.join("\n")],{type:"text/csv"}));el.download="projectforge-projects-"+new Date().toISOString().slice(0,10)+".csv";el.click()};
 $("#imp").onclick=function(){$("#file").click()};
 $("#file").onchange=function(){
  var f=this.files[0];if(!f)return;var rd=new FileReader();
