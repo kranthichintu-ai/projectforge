@@ -39,7 +39,8 @@ dialog::backdrop{background:rgba(5,12,25,.6)}
 <body>
 <div class="w">
 
-<div id="login" class="box" style="max-width:420px;margin:60px auto" hidden>
+<div id="gerr" class="msg e" hidden></div>
+<div id="login" class="box" style="max-width:420px;margin:60px auto">
  <h1>ProjectForge Admin</h1>
  <label for="em">Email</label><input id="em" type="email" autocomplete="username">
  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
@@ -90,7 +91,12 @@ dialog::backdrop{background:rgba(5,12,25,.6)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 var SUPABASE_URL="https://tamphpjuatnvmaucacek.supabase.co",SUPABASE_KEY="sb_publishable_tlFzxos4VFATx0kyoHA6zA_FfN8jyPn";
-var sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function gerr(t){var g=document.getElementById("gerr");g.textContent=t;g.hidden=false}
+window.addEventListener("error",function(e){gerr("Page error: "+e.message)});
+window.addEventListener("unhandledrejection",function(e){gerr("Error: "+(e.reason&&e.reason.message||e.reason))});
+var sb=null;
+if(typeof supabase==="undefined")gerr("The Supabase library did not load. Check your internet connection, turn off ad-blocker extensions and reload.");
+else sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var $=function(s){return document.querySelector(s)},rows=[],editId=null;
 var DEGS=["B.Tech","MCA","Degree / BCA / B.Sc."],TYPES=["Minor","Major"],DOMS=["Web / Full-Stack","AI & Data Science","Mobile App","IoT & Cloud","DBMS & Systems"];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -100,7 +106,7 @@ function csvList(t){return t.split(",").map(function(x){return x.trim()}).filter
 
 /* auth */
 function show(on){$("#login").hidden=on;$("#app").hidden=!on;if(on)loadAll()}
-sb.auth.getSession().then(function(r){show(!!r.data.session)});
+if(sb)sb.auth.getSession().then(function(r){show(!!r.data.session)}).catch(function(e){gerr("Cannot reach the database: "+e.message)});
 $("#lbtn").onclick=function(){sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value}).then(function(r){if(r.error)say($("#lmsg"),"Login failed: "+r.error.message);else show(true)})};
 $("#pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("#lbtn").click()});
 $("#out").onclick=function(){sb.auth.signOut().then(function(){show(false)})};
